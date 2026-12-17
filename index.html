@@ -653,42 +653,17 @@ let currentView = 'dashboard';
 /* =================== Persistence =================== */
 function load(){
   try{
-    const raw = localStorage.getItem('monbudget.v1');
+    const raw = localStorage.getItem('monbudget.v2');
     if(raw) return JSON.parse(raw);
   }catch(e){}
   return seed();
 }
 function save(){
-  try{ localStorage.setItem('monbudget.v1', JSON.stringify(state)); }catch(e){}
+  try{ localStorage.setItem('monbudget.v2', JSON.stringify(state)); }catch(e){}
 }
 function seed(){
-  const T=[
-    ['Salaire','income','Salaire',2200,'2026-10-01'],
-    ['Salaire','income','Salaire',2200,'2026-11-01'],
-    ['Salaire','income','Salaire',2200,'2026-12-01'],
-    ['Mission freelance','income','Freelance',350,'2026-11-15'],
-    ['Cadeau anniversaire','income','Cadeau',100,'2026-12-10'],
-    ['Loyer appartement','expense','Logement',750,'2026-10-05'],
-    ['Loyer appartement','expense','Logement',750,'2026-11-05'],
-    ['Loyer appartement','expense','Logement',750,'2026-12-05'],
-    ['Courses supermarché','expense','Alimentation',180,'2026-10-12'],
-    ['Courses supermarché','expense','Alimentation',165,'2026-11-08'],
-    ['Courses supermarché','expense','Alimentation',195,'2026-12-11'],
-    ['Plein d\u2019essence','expense','Transport',70,'2026-11-20'],
-    ['Restaurant','expense','Loisirs',45,'2026-12-13'],
-    ['Pharmacie','expense','Santé',30,'2026-11-22'],
-    ['Nouveau manteau','expense','Shopping',90,'2026-12-06'],
-    ['Facture électricité','expense','Factures',85,'2026-10-18'],
-    ['Abonnement internet','expense','Factures',40,'2026-12-02'],
-    ['Place de cinéma','expense','Loisirs',24,'2026-11-28'],
-  ];
-  return {
-    transactions: T.map((r,i)=>({id:'t'+(Date.now()+i),label:r[0],type:r[1],category:r[2],amount:r[3],date:r[4]})),
-    goals:[
-      {id:'g1',name:'Vacances d\u2019été',emoji:'🏖️',target:1500,current:600},
-      {id:'g2',name:'Nouveau téléphone',emoji:'📱',target:900,current:250},
-    ],
-  };
+  // Démarrage à zéro : aucune transaction, aucun objectif.
+  return { transactions:[], goals:[] };
 }
 
 /* =================== Helpers =================== */
@@ -1122,8 +1097,8 @@ function toast(msg,kind){
 
 /* =================== Reset =================== */
 function resetData(){
-  if(confirm('Effacer toutes tes données et repartir des exemples ?')){
-    try{ localStorage.removeItem('monbudget.v1'); }catch(e){}
+  if(confirm('Effacer toutes tes transactions et objectifs ?')){
+    try{ localStorage.removeItem('monbudget.v2'); }catch(e){}
     state=seed(); save();
     renderView(currentView);
     toast('Données réinitialisées');
